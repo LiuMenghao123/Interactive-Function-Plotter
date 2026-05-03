@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Principia Login</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><linearGradient id=%22principia-gold%22 x1=%220%%22 y1=%220%%22 x2=%22100%%22 y2=%22100%%22><stop offset=%220%%22 style=%22stop-color:%23ffffff;stop-opacity:1%22 /><stop offset=%2235%%22 style=%22stop-color:%23e2d7c1;stop-opacity:1%22 /><stop offset=%2275%%22 style=%22stop-color:%23b8a37e;stop-opacity:1%22 /><stop offset=%22100%%22 style=%22stop-color:%23d1c5b0;stop-opacity:1%22 /></linearGradient></defs><text y=%22.95em%22 x=%2222%22 font-family=%22'Instrument Serif', serif%22 font-size=%2295%22 font-weight=%22600%22 fill=%22url(%23principia-gold)%22 transform=%22skewX(-15)%22>∫</text></svg>"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/static/css/main_theme.css" />
+    <script src="/static/js/auth_handler.js" defer></script>
+  </head>
+  <body class="login-body">
+    <div
+      class="login-container"
+      style="
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+      "
+    >
+      <div
+        style="
+          display: flex;
+          justify-content: center;
+          width: 100%;
+          margin-bottom: 65px;
+          padding-top: 15px;
+        "
+      >
+        <div
+          style="
+            transform: scale(1.8);
+            transform-origin: center;
+            width: max-content;
+            margin-left: -15px;
+          "
+        >
+          <div
+            class="brand-title brand-flip"
+            style="width: max-content !important"
+          >
+            <span data-letter="P">P</span><span data-letter="r">r</span
+            ><span data-letter="i">i</span><span data-letter="n">n</span
+            ><span data-letter="c">c</span><span data-letter="i">i</span
+            ><span data-letter="p">p</span><span data-letter="i">i</span
+            ><span data-letter="a">a</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="login-form"
+        style="
+          background: transparent !important;
+          border: none !important;
+          box-shadow: none !important;
+        "
+      >
+        <input
+          type="text"
+          id="username"
+          placeholder="Username"
+          class="auth-input"
+        />
+
+        <select id="sec-question" class="auth-input" style="display: none">
+          <option value="">Select Security Question...</option>
+          <option value="What is your favorite programming language?">
+            What is your favorite programming language?
+          </option>
+          <option value="What city were you born in?">
+            What city were you born in?
+          </option>
+          <option value="What is the name of your first pet?">
+            What is the name of your first pet?
+          </option>
+        </select>
+
+        <div
+          id="reset-question-display"
+          class="auth-input"
+          style="
+            display: none;
+            background: var(--panel2);
+            color: var(--text);
+            border-color: var(--border);
+            pointer-events: none;
+          "
+        ></div>
+        <input
+          type="text"
+          id="sec-answer"
+          placeholder="Security Answer"
+          class="auth-input"
+          style="display: none"
+        />
+
+        <div class="pwd-wrapper">
+          <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            class="auth-input pwd-input"
+          />
+          <span id="toggle-pwd" class="eye-toggle"
+            ><i class="fa-regular fa-eye"></i
+          ></span>
+        </div>
+
+        <div
+          class="auth-options"
+          id="login-options"
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <label class="cyber-checkbox-label">
+            <input type="checkbox" id="remember-me" />
+            <span class="checkmark"></span> REMEMBER ME
+          </label>
+          <span id="forgot-pwd-btn" class="forgot-link">Forgot Password?</span>
+        </div>
+
+        <div class="login-actions" id="action-login">
+          <button id="auth-login-btn" class="btn-glow-primary">
+            Initialize Login
+          </button>
+          <button id="switch-reg-btn" class="btn-glow-secondary">
+            Register Access
+          </button>
+        </div>
+
+        <div class="login-actions" id="action-register" style="display: none">
+          <button id="auth-reg-btn" class="btn-glow-primary">
+            Confirm Registration
+          </button>
+          <button class="btn-glow-secondary back-to-login">Cancel</button>
+        </div>
+
+        <div class="login-actions" id="action-reset" style="display: none">
+          <button id="btn-fetch-q" class="btn-glow-primary">Verify User</button>
+          <button
+            id="btn-do-reset"
+            class="btn-glow-primary"
+            style="display: none"
+          >
+            Reset Password
+          </button>
+          <button class="btn-glow-secondary back-to-login">Cancel</button>
+        </div>
+
+        <button
+          id="manual-btn"
+          class="btn-ghost"
+          style="
+            margin-top: 30px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 2px;
+          "
+        >
+          VIEW SYSTEM MANUAL
+        </button>
+        <button
+          onclick="location.href = '/'"
+          class="btn-ghost"
+          style="margin-top: 15px"
+        >
+          Return to Workspace
+        </button>
+      </div>
+    </div>
+
+    <div id="manual-overlay" class="auth-alert-overlay" style="display: none">
+      <div class="auth-alert-box manual-box" style="max-width: 650px">
+        <div class="auth-alert-title">SYSTEM OPERATION MANUAL</div>
+        <div class="manual-content">
+          <h4>1. LOGIN PROTOCOL</h4>
+          <p>
+            Enter your authorized username and password. Click
+            <b>"Initialize Login"</b> to access the core workspace. Sessions are
+            encrypted and tokenized.
+          </p>
+
+          <h4>2. REGISTRATION PROTOCOL</h4>
+          <p>
+            Click <b>"Register Access"</b> to create a new identity. Strict
+            formatting is enforced:
+          </p>
+          <ul>
+            <li>
+              <b>USR:</b> 4-20 characters. Valid inputs: a-z, A-Z, 0-9, and
+              underscore (_).
+            </li>
+            <li>
+              <b>PWD:</b> Minimum 8 characters. Must contain uppercase,
+              lowercase, number, and special character (@$!%*?&).
+            </li>
+            <li>
+              <b>Security Binding:</b> Select a security question and provide an
+              answer. This is permanently hashed.
+            </li>
+          </ul>
+
+          <h4>3. RECOVERY PROTOCOL</h4>
+          <p>If credentials are lost, click <b>"Forgot Password?"</b>.</p>
+          <ul>
+            <li>
+              Step A: Enter your registered username and click
+              <b>"Verify User"</b>.
+            </li>
+            <li>
+              Step B: Input the exact security answer provided during
+              registration.
+            </li>
+            <li>
+              Step C: Input a new password and click <b>"Reset Password"</b>.
+            </li>
+          </ul>
+        </div>
+        <button
+          id="close-manual-btn"
+          class="auth-alert-btn-cancel"
+          style="width: 100%; margin-top: 15px"
+        >
+          ACKNOWLEDGE
+        </button>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const key = "principia-theme";
+        const apply = (t) => {
+          root.setAttribute("data-theme", t);
+          localStorage.setItem(key, t);
+          const b = document.getElementById("theme-toggle");
+          if (b) {
+            b.textContent = t === "dark" ? "☀" : "☾";
+            b.setAttribute(
+              "aria-label",
+              t === "dark" ? "Switch to light mode" : "Switch to dark mode",
+            );
+          }
+        };
+        const init = localStorage.getItem(key) === "light" ? "light" : "dark";
+        apply(init);
+        const btn = document.getElementById("theme-toggle");
+        if (btn)
+          btn.onclick = () =>
+            apply(
+              root.getAttribute("data-theme") === "dark" ? "light" : "dark",
+            );
+      })();
+    </script>
+  </body>
+</html>
